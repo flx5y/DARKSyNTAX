@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARK SYNTAX</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080710;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+header{
+ padding:35px 10px;
+ background:#160d25;
+ border-bottom:2px solid #9b45ff;
+}
+h1{
+ color:#b66aff;
+ font-size:40px;
+ text-shadow:0 0 20px #963cff;
+}
+.container{max-width:750px;margin:auto;padding:20px}
+.card{
+ background:#151020;
+ border:1px solid #783caa;
+ border-radius:15px;
+ padding:22px;
+ margin:18px 0;
+}
+button,.link{
+ display:inline-block;
+ padding:13px 20px;
+ margin:7px;
+ border:0;
+ border-radius:9px;
+ background:#963cff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ text-decoration:none;
+}
+button:hover,.link:hover{background:#b875ff}
+.code{
+ display:none;
+ width:100%;
+ min-height:85px;
+ margin-top:12px;
+ background:#090711;
+ color:#d8aaff;
+ border:1px solid #783caa;
+ border-radius:8px;
+ padding:12px;
+ overflow-wrap:anywhere;
+}
+footer{padding:25px;color:#888}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>✦ DARK SYNTAX ✦</h1>
+<p>WELCOME TO THE OFFICIAL DARK SYNTAX WEBSITE</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📺 SUPPORT DARK SYNTAX</h2>
+<p>Subscribe to our YouTube channel!</p>
+<a class="link"
+href="https://youtube.com/@darksyntax7"
+target="_blank" rel="noopener">
+▶ SUBSCRIBE
+</a>
+</div>
+
+<div class="card">
+<h2>🔓 SCRIPT UNLOCK</h2>
+<p>Press below to unlock all available scripts.</p>
+<button onclick="unlock()">UNLOCK ALL SCRIPTS</button>
+<p id="status">🔒 Scripts locked</p>
+</div>
+
+<div id="scripts" style="display:none">
+
+<div class="card">
+<h3>🍎 FRUIT SPAWNER</h3>
+<textarea class="code" readonly></textarea>
+<button onclick="copyCode(0)">📋 COPY SCRIPT</button>
+</div>
+
+<div class="card">
+<h3>🍀 100X LUCK</h3>
+<textarea class="code" readonly></textarea>
+<button onclick="copyCode(1)">📋 COPY SCRIPT</button>
+</div>
+
+<div class="card">
+<h3>🔎 FRUIT FINDER</h3>
+<textarea class="code" readonly></textarea>
+<button onclick="copyCode(2)">📋 COPY SCRIPT</button>
+</div>
+
+<div class="card">
+<h3>⚔️ RJR BOUNTY HUNT</h3>
+<textarea class="code" readonly></textarea>
+<button onclick="copyCode(3)">📋 COPY SCRIPT</button>
+</div>
+
+<div class="card">
+<h3>💱 TRADE FREEZE</h3>
+<textarea class="code" readonly></textarea>
+<button onclick="copyCode(4)">📋 COPY SCRIPT</button>
+</div>
+
+</div>
+
+<div class="card">
+<h2>🪩 JOIN OUR DISCORD</h2>
+<p>Join the DARK SYNTAX community!</p>
+<a class="link"
+href="https://discord.gg/e36gzCvSBd"
+target="_blank" rel="noopener">
+🪩 TAP TO JOIN SERVER
+</a>
+</div>
+
+</div>
+
+<footer>
+© 2026 DARK SYNTAX | ALL RIGHTS RESERVED
+</footer>
+
+<script>
+const scripts = [
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/flx5y/FRUITSPWANER/refs/heads/main/Bloxfruit"))()',
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/fltxhle/100xluckbloxfruit/refs/heads/main/lua"))()',
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/flx5y/BLOXFRUIT-SCRIPT-/refs/heads/main/FRUITFINDERSCRIPT"))()',
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/lua081/RJRbounty-hunt/refs/heads/main/RJRbounty-hunt"))()',
+'loadstring(game:HttpGet("https://raw.githubusercontent.com/flx5y/Tradefrezee-/refs/heads/main/RealTradefrezee"))()'
+];
+
+function unlock(){
+ document.getElementById("scripts").style.display="block";
+ document.getElementById("status").innerText="🔓 ALL SCRIPTS UNLOCKED!";
+ document.querySelectorAll(".code").forEach((box,i)=>{
+  box.value=scripts[i];
+  box.style.display="block";
+ });
+}
+
+async function copyCode(index){
+ try{
+  await navigator.clipboard.writeText(scripts[index]);
+  alert("SCRIPT COPIED!");
+ }catch(e){
+  const box=document.querySelectorAll(".code")[index];
+  box.focus();
+  box.select();
+  alert("Press Ctrl+C to copy.");
+ }
+}
+</script>
+
+</body>
+</html>
